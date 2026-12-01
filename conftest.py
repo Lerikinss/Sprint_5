@@ -1,3 +1,4 @@
+import os
 import pytest
 from selenium import webdriver
 
@@ -7,6 +8,8 @@ from locators import RegisterPage, LoginPage, MainPage
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
+BASE_URL = os.getenv("BASE_URL", "https://stellarburgers.education-services.ru/")
+
 @pytest.fixture
 def driver():
     browser = webdriver.Chrome()
@@ -15,7 +18,7 @@ def driver():
 
 @pytest.fixture
 def base_url():
-    return "https://stellarburgers.education-services.ru/"
+    return BASE_URL
 
 @pytest.fixture
 def registered_user(driver, base_url):
